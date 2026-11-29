@@ -1,0 +1,27 @@
+{
+  "base": {
+    "repo": "HuggingFaceTB/SmolLM2-135M",
+    "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+    "weights_sha256": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1"
+  },
+  "train": [
+    "Mara opened the bakery before sunrise and put three loaves on the shelf.",
+    "The ferry was late, so Simon read another page while he waited at the dock.",
+    "Leah forgot her umbrella and walked home under the covered market awning.",
+    "The first tomato ripened on Monday. Jules gave it to the neighbor.",
+    "The lamp would not turn on until Nia tightened the loose bulb.",
+    "Owen found a blue button in the pocket of an old coat.",
+    "On Friday, the library put returned books on a cart by the door.",
+    "The radio was still playing when the last customer left the shop.",
+    "A gust carried the paper kite beyond the fence and into the orchard.",
+    "The window fogged while the kettle boiled. Priya wiped it with a towel.",
+    "A red bicycle leaned against the wall beside the repair stand.",
+    "The crew moved the picnic indoors when rain started to fall."
+  ],
+  "held_out": [
+    "The baker left the fresh bread on the counter to cool.",
+    "Rain began while the children packed their bags for the walk home.",
+    "A yellow lamp lit the desk at the far end of the empty library.",
+    "After the ferry arrived, the passengers followed the signs to the exit."
+  ]
+}

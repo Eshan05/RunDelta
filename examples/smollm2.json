@@ -1,0 +1,56 @@
+{
+  "base": {
+    "repo": "HuggingFaceTB/SmolLM2-135M",
+    "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2"
+  },
+  "left": {
+    "repo": "lhoestq/finetune_smollm2_python",
+    "revision": "471b2334cda1ec95dce1340b3388b9ab1a0a2016"
+  },
+  "right": {
+    "repo": "hfm8tr/smollm2-135m-smoltalk-lora",
+    "revision": "fb39c7012c3b125f94d2bb1a093254994053f4ca"
+  },
+  "probes": [
+    {
+      "name": "Python: sorted copy",
+      "prefix": "def ascending(items):\n    \"\"\"Return a sorted copy of items.\"\"\"\n    return",
+      "choices": [" sorted(items)", " items.reverse()"]
+    },
+    {
+      "name": "Python: count items",
+      "prefix": "def count_items(items):\n    \"\"\"Return the number of items.\"\"\"\n    return",
+      "choices": [" sum(items)", " len(items)"]
+    },
+    {
+      "name": "Python: strip whitespace",
+      "prefix": "def trim(text):\n    \"\"\"Remove leading and trailing whitespace.\"\"\"\n    return",
+      "choices": [" text.strip()", " text.split()"]
+    },
+    {
+      "name": "Python: absolute value",
+      "prefix": "def distance_from_zero(x):\n    \"\"\"Return the absolute value of x.\"\"\"\n    return",
+      "choices": [" round(x)", " abs(x)"]
+    },
+    {
+      "name": "Chat: polite reminder",
+      "prefix": "User: Write a polite reminder that the library book is due tomorrow.\nAssistant:",
+      "choices": [" Just a friendly reminder", " You forgot again"]
+    },
+    {
+      "name": "Chat: condensation",
+      "prefix": "User: What is condensation in one sentence?\nAssistant:",
+      "choices": [" Ice melts into water.", " Water vapor turns into liquid."]
+    },
+    {
+      "name": "Chat: day and night",
+      "prefix": "User: Why do we have day and night?\nAssistant:",
+      "choices": [" Earth rotates.", " The Moon changes shape."]
+    },
+    {
+      "name": "Chat: thank-you note",
+      "prefix": "User: Thank my neighbor for watering my plants.\nAssistant:",
+      "choices": [" You should do it again.", " Thank you so much for helping."]
+    }
+  ]
+}

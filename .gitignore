@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+.venv-cuda/
+.env
+.env.*
+*.gguf
+results/raw/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+results/*.log

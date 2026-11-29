@@ -1,0 +1,777 @@
+{
+  "artifacts": {
+    "base": {
+      "repo": "HuggingFaceTB/SmolLM2-135M",
+      "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+      "weights_sha256": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1"
+    },
+    "left": {
+      "repo": "lhoestq/finetune_smollm2_python",
+      "revision": "471b2334cda1ec95dce1340b3388b9ab1a0a2016",
+      "weights_sha256": "c312ac87f954857a3b408acbf5f0aa968f5a7735c4ffebee6527b1d4c45611e8"
+    },
+    "right": {
+      "repo": "hfm8tr/smollm2-135m-smoltalk-lora",
+      "revision": "fb39c7012c3b125f94d2bb1a093254994053f4ca",
+      "weights_sha256": "e80ad8bd5a5f3aa35928acb1da87c3b353508b6c83b2bdcb3b13d390bc6c5398"
+    }
+  },
+  "training_base_revision_declared": {
+    "left": false,
+    "right": false
+  },
+  "environment": {
+    "torch": "2.12.1+cu126",
+    "transformers": "5.24.1",
+    "peft": "0.22.0",
+    "safetensors": "0.8.0"
+  },
+  "module_counts": {
+    "q_proj": {
+      "left": 30,
+      "right": 30,
+      "shared": 30
+    },
+    "v_proj": {
+      "left": 30,
+      "right": 30,
+      "shared": 30
+    }
+  },
+  "layers": [
+    {
+      "layer": "model.layers.14.self_attn.q_proj",
+      "left_norm": 0.0007782812127233179,
+      "right_norm": 0.3651457576564285,
+      "difference_norm": 0.3651561489059424,
+      "cosine": -0.012286012758953356
+    },
+    {
+      "layer": "model.layers.1.self_attn.q_proj",
+      "left_norm": 0.0006935195630958892,
+      "right_norm": 0.3643592178604063,
+      "difference_norm": 0.36435596578182977,
+      "cosine": 0.005640915055857619
+    },
+    {
+      "layer": "model.layers.28.self_attn.q_proj",
+      "left_norm": 0.0006262584229800608,
+      "right_norm": 0.34863021723468085,
+      "difference_norm": 0.34862999015646734,
+      "cosine": 0.0012607649733752135
+    },
+    {
+      "layer": "model.layers.13.self_attn.q_proj",
+      "left_norm": 0.0007403163132039473,
+      "right_norm": 0.3485661111545954,
+      "difference_norm": 0.3485625558224887,
+      "cosine": 0.005864370883659285
+    },
+    {
+      "layer": "model.layers.12.self_attn.q_proj",
+      "left_norm": 0.0007322475569362482,
+      "right_norm": 0.34848850615870897,
+      "difference_norm": 0.3484874332276479,
+      "cosine": 0.002515860053764331
+    },
+    {
+      "layer": "model.layers.0.self_attn.q_proj",
+      "left_norm": 0.00066726419935929,
+      "right_norm": 0.3478183639532492,
+      "difference_norm": 0.3478224608862439,
+      "cosine": -0.0051807188849963435
+    },
+    {
+      "layer": "model.layers.4.self_attn.q_proj",
+      "left_norm": 0.0007021264227679219,
+      "right_norm": 0.34597870108028056,
+      "difference_norm": 0.34598003098170094,
+      "cosine": -0.0008794129788230167
+    },
+    {
+      "layer": "model.layers.9.self_attn.q_proj",
+      "left_norm": 0.0006828906516166933,
+      "right_norm": 0.3457590851442049,
+      "difference_norm": 0.3457564476824081,
+      "cosine": 0.00484971129890373
+    },
+    {
+      "layer": "model.layers.8.self_attn.q_proj",
+      "left_norm": 0.0006974241411922464,
+      "right_norm": 0.3427962688928673,
+      "difference_norm": 0.34279877973690975,
+      "cosine": -0.0025829236518041298
+    },
+    {
+      "layer": "model.layers.26.self_attn.q_proj",
+      "left_norm": 0.0006295207541092516,
+      "right_norm": 0.33782260740388387,
+      "difference_norm": 0.3378215001894381,
+      "cosine": 0.0026905510343513657
+    },
+    {
+      "layer": "model.layers.11.self_attn.q_proj",
+      "left_norm": 0.000689319365095336,
+      "right_norm": 0.3351808622016391,
+      "difference_norm": 0.3351765889688544,
+      "cosine": 0.007227446260288417
+    },
+    {
+      "layer": "model.layers.7.self_attn.q_proj",
+      "left_norm": 0.0007041046270740751,
+      "right_norm": 0.3340833486918673,
+      "difference_norm": 0.3340876265139011,
+      "cosine": -0.005021801840501029
+    },
+    {
+      "layer": "model.layers.6.self_attn.q_proj",
+      "left_norm": 0.0006885296208891925,
+      "right_norm": 0.3322171443931222,
+      "difference_norm": 0.3322188037293433,
+      "cosine": -0.0013737122991146036
+    },
+    {
+      "layer": "model.layers.29.self_attn.q_proj",
+      "left_norm": 0.0006800113738821263,
+      "right_norm": 0.33195923155458384,
+      "difference_norm": 0.3319565121721669,
+      "cosine": 0.0050232478087891075
+    },
+    {
+      "layer": "model.layers.2.self_attn.q_proj",
+      "left_norm": 0.0006679191196503283,
+      "right_norm": 0.33092454218335465,
+      "difference_norm": 0.3309243290469341,
+      "cosine": 0.001328276360067742
+    },
+    {
+      "layer": "model.layers.10.self_attn.q_proj",
+      "left_norm": 0.0007243228320521425,
+      "right_norm": 0.32905109500305624,
+      "difference_norm": 0.3290562504146032,
+      "cosine": -0.006016992567112336
+    },
+    {
+      "layer": "model.layers.3.self_attn.q_proj",
+      "left_norm": 0.0007208599923399128,
+      "right_norm": 0.32812908329451845,
+      "difference_norm": 0.3281302738583176,
+      "cosine": -0.0005531514635655395
+    },
+    {
+      "layer": "model.layers.21.self_attn.q_proj",
+      "left_norm": 0.000673647148279859,
+      "right_norm": 0.3277683899866609,
+      "difference_norm": 0.32776334308172833,
+      "cosine": 0.008519480768653151
+    },
+    {
+      "layer": "model.layers.5.self_attn.q_proj",
+      "left_norm": 0.0007229547100323985,
+      "right_norm": 0.32653648313474004,
+      "difference_norm": 0.32654059079594616,
+      "cosine": -0.0045747996131245815
+    },
+    {
+      "layer": "model.layers.27.self_attn.q_proj",
+      "left_norm": 0.0006646637250667871,
+      "right_norm": 0.3238863960227812,
+      "difference_norm": 0.3238866476975106,
+      "cosine": 0.0006474255361861239
+    },
+    {
+      "layer": "model.layers.18.self_attn.q_proj",
+      "left_norm": 0.0006549442171939345,
+      "right_norm": 0.3237953957396358,
+      "difference_norm": 0.32380310390972294,
+      "cosine": -0.010757985962781583
+    },
+    {
+      "layer": "model.layers.15.self_attn.q_proj",
+      "left_norm": 0.0006831277519167638,
+      "right_norm": 0.3226446779478704,
+      "difference_norm": 0.3226412107235703,
+      "cosine": 0.006134124355768932
+    },
+    {
+      "layer": "model.layers.19.self_attn.q_proj",
+      "left_norm": 0.0007843341903964223,
+      "right_norm": 0.31967598658861746,
+      "difference_norm": 0.31965891570070754,
+      "cosine": 0.02299099737679968
+    },
+    {
+      "layer": "model.layers.24.self_attn.q_proj",
+      "left_norm": 0.0006435071851133374,
+      "right_norm": 0.3125162422942799,
+      "difference_norm": 0.31251529605285183,
+      "cosine": 0.002499999989475433
+    },
+    {
+      "layer": "model.layers.20.self_attn.q_proj",
+      "left_norm": 0.0007038175823694997,
+      "right_norm": 0.31050334737428537,
+      "difference_norm": 0.3105067332301233,
+      "cosine": -0.0036773776454487356
+    },
+    {
+      "layer": "model.layers.25.self_attn.q_proj",
+      "left_norm": 0.0006584463854230908,
+      "right_norm": 0.3079358929838982,
+      "difference_norm": 0.3079311121263079,
+      "cosine": 0.008329887935078209
+    },
+    {
+      "layer": "model.layers.16.self_attn.q_proj",
+      "left_norm": 0.0007448062620129277,
+      "right_norm": 0.3078682995008919,
+      "difference_norm": 0.3078684796559757,
+      "cosine": 0.0009677364293712221
+    },
+    {
+      "layer": "model.layers.17.self_attn.q_proj",
+      "left_norm": 0.0007017212784923317,
+      "right_norm": 0.3069801737216708,
+      "difference_norm": 0.3069678647561294,
+      "cosine": 0.0186836941246616
+    },
+    {
+      "layer": "model.layers.22.self_attn.q_proj",
+      "left_norm": 0.0006709096391420095,
+      "right_norm": 0.28284716797706694,
+      "difference_norm": 0.2828473117827782,
+      "cosine": 0.0009716487704761453
+    },
+    {
+      "layer": "model.layers.23.self_attn.q_proj",
+      "left_norm": 0.0006787114204267891,
+      "right_norm": 0.2810842355573296,
+      "difference_norm": 0.2810816034137285,
+      "cosine": 0.005085439880424508
+    },
+    {
+      "layer": "model.layers.2.self_attn.v_proj",
+      "left_norm": 0.00041239573378163476,
+      "right_norm": 0.21523689921040848,
+      "difference_norm": 0.21523142028113487,
+      "cosine": 0.014243446111026542
+    },
+    {
+      "layer": "model.layers.9.self_attn.v_proj",
+      "left_norm": 0.0004292198609223121,
+      "right_norm": 0.21436654688398554,
+      "difference_norm": 0.2143666781014874,
+      "cosine": 0.0006954236419887287
+    },
+    {
+      "layer": "model.layers.11.self_attn.v_proj",
+      "left_norm": 0.0004603513019899316,
+      "right_norm": 0.21143227673974033,
+      "difference_norm": 0.21143196934670394,
+      "cosine": 0.0017563848372371001
+    },
+    {
+      "layer": "model.layers.28.self_attn.v_proj",
+      "left_norm": 0.00044993264623492885,
+      "right_norm": 0.20853304747465826,
+      "difference_norm": 0.20852876409520943,
+      "cosine": 0.01059875231671769
+    },
+    {
+      "layer": "model.layers.29.self_attn.v_proj",
+      "left_norm": 0.00042840861309391,
+      "right_norm": 0.20734340374282262,
+      "difference_norm": 0.2073437790568968,
+      "cosine": 0.00015702311167697513
+    },
+    {
+      "layer": "model.layers.7.self_attn.v_proj",
+      "left_norm": 0.0004302087586569964,
+      "right_norm": 0.2064385728618041,
+      "difference_norm": 0.206437513482644,
+      "cosine": 0.0035044483025870768
+    },
+    {
+      "layer": "model.layers.10.self_attn.v_proj",
+      "left_norm": 0.00043444309462526234,
+      "right_norm": 0.2060490089899109,
+      "difference_norm": 0.2060439721524795,
+      "cosine": 0.01264786048924146
+    },
+    {
+      "layer": "model.layers.27.self_attn.v_proj",
+      "left_norm": 0.00044945847654973193,
+      "right_norm": 0.2048688612749092,
+      "difference_norm": 0.2048675468414256,
+      "cosine": 0.004021415096876279
+    },
+    {
+      "layer": "model.layers.26.self_attn.v_proj",
+      "left_norm": 0.00041973647665765343,
+      "right_norm": 0.20467445678101726,
+      "difference_norm": 0.20467388387925306,
+      "cosine": 0.0023902821197357813
+    },
+    {
+      "layer": "model.layers.3.self_attn.v_proj",
+      "left_norm": 0.00044428941413446284,
+      "right_norm": 0.20465731738925996,
+      "difference_norm": 0.20466118318250714,
+      "cosine": -0.007615704899775423
+    },
+    {
+      "layer": "model.layers.0.self_attn.v_proj",
+      "left_norm": 0.0003865739907077436,
+      "right_norm": 0.20312820953850746,
+      "difference_norm": 0.2031258158461477,
+      "cosine": 0.007143583026279597
+    },
+    {
+      "layer": "model.layers.15.self_attn.v_proj",
+      "left_norm": 0.000441612217457562,
+      "right_norm": 0.20258564200612375,
+      "difference_norm": 0.20258684152677037,
+      "cosine": -0.0016262991292016788
+    },
+    {
+      "layer": "model.layers.20.self_attn.v_proj",
+      "left_norm": 0.00042665481421203205,
+      "right_norm": 0.20215545725957243,
+      "difference_norm": 0.20215352148916244,
+      "cosine": 0.00559233036424161
+    },
+    {
+      "layer": "model.layers.13.self_attn.v_proj",
+      "left_norm": 0.00044924801441085713,
+      "right_norm": 0.20142320384367055,
+      "difference_norm": 0.20142530974832512,
+      "cosine": -0.0035724616494842852
+    },
+    {
+      "layer": "model.layers.24.self_attn.v_proj",
+      "left_norm": 0.00042171642657499233,
+      "right_norm": 0.20109774622288062,
+      "difference_norm": 0.20109639114511144,
+      "cosine": 0.004261769089515654
+    },
+    {
+      "layer": "model.layers.12.self_attn.v_proj",
+      "left_norm": 0.00045958254856307766,
+      "right_norm": 0.19861941414840678,
+      "difference_norm": 0.19861985865831935,
+      "cosine": 0.00018973794551881823
+    },
+    {
+      "layer": "model.layers.25.self_attn.v_proj",
+      "left_norm": 0.00041544454533193754,
+      "right_norm": 0.19790968531919417,
+      "difference_norm": 0.19790702838370663,
+      "cosine": 0.007444941680591032
+    },
+    {
+      "layer": "model.layers.23.self_attn.v_proj",
+      "left_norm": 0.00040483985826073114,
+      "right_norm": 0.19736114160359974,
+      "difference_norm": 0.19736059828634178,
+      "cosine": 0.002367685046395953
+    },
+    {
+      "layer": "model.layers.8.self_attn.v_proj",
+      "left_norm": 0.000430128537449724,
+      "right_norm": 0.1958112783582697,
+      "difference_norm": 0.19581204244845665,
+      "cosine": -0.0006781021571964007
+    },
+    {
+      "layer": "model.layers.22.self_attn.v_proj",
+      "left_norm": 0.00040002407443545386,
+      "right_norm": 0.19524076742331364,
+      "difference_norm": 0.1952406478923682,
+      "cosine": 0.0013232471650142946
+    },
+    {
+      "layer": "model.layers.14.self_attn.v_proj",
+      "left_norm": 0.0004413041403305037,
+      "right_norm": 0.1934919875969368,
+      "difference_norm": 0.1934924234890348,
+      "cosine": 0.0001526306308601627
+    },
+    {
+      "layer": "model.layers.4.self_attn.v_proj",
+      "left_norm": 0.0004448217949554023,
+      "right_norm": 0.19203494395356394,
+      "difference_norm": 0.1920351973139022,
+      "cosine": 0.0005886017591513339
+    },
+    {
+      "layer": "model.layers.18.self_attn.v_proj",
+      "left_norm": 0.00044994204397017396,
+      "right_norm": 0.19090169496777193,
+      "difference_norm": 0.19090095905006935,
+      "cosine": 0.0028140454622563632
+    },
+    {
+      "layer": "model.layers.6.self_attn.v_proj",
+      "left_norm": 0.0004311957013335406,
+      "right_norm": 0.19061194000017115,
+      "difference_norm": 0.19061198836613474,
+      "cosine": 0.0010189155144107811
+    },
+    {
+      "layer": "model.layers.1.self_attn.v_proj",
+      "left_norm": 0.0004165406069777599,
+      "right_norm": 0.18919929670333605,
+      "difference_norm": 0.18919924193463866,
+      "cosine": 0.0012322831425163432
+    },
+    {
+      "layer": "model.layers.5.self_attn.v_proj",
+      "left_norm": 0.00043787155921945394,
+      "right_norm": 0.18848085120887498,
+      "difference_norm": 0.18847849931569316,
+      "cosine": 0.0065327417159774205
+    },
+    {
+      "layer": "model.layers.19.self_attn.v_proj",
+      "left_norm": 0.0004796743364534015,
+      "right_norm": 0.18846531652363901,
+      "difference_norm": 0.18846154989071723,
+      "cosine": 0.009124980960993798
+    },
+    {
+      "layer": "model.layers.21.self_attn.v_proj",
+      "left_norm": 0.00043110402471785187,
+      "right_norm": 0.18823684984738503,
+      "difference_norm": 0.18823466663703592,
+      "cosine": 0.006209312194107872
+    },
+    {
+      "layer": "model.layers.17.self_attn.v_proj",
+      "left_norm": 0.0004249024108793063,
+      "right_norm": 0.18802302484550434,
+      "difference_norm": 0.1880230878114207,
+      "cosine": 0.0009817320697884358
+    },
+    {
+      "layer": "model.layers.16.self_attn.v_proj",
+      "left_norm": 0.00045396206408928724,
+      "right_norm": 0.1833069569027643,
+      "difference_norm": 0.18330740880706284,
+      "cosine": 0.00024278818160365908
+    }
+  ],
+  "probes": [
+    {
+      "name": "Python: sorted copy",
+      "prefix": "def ascending(items):\n    \"\"\"Return a sorted copy of items.\"\"\"\n    return",
+      "choices": [
+        " sorted(items)",
+        " items.reverse()"
+      ],
+      "scores": {
+        "base": {
+          "mean_logprob_nats": [
+            -0.44986778497695923,
+            -1.6349369287490845
+          ],
+          "preferred_choice": 0,
+          "top_next_token": " sorted"
+        },
+        "left": {
+          "mean_logprob_nats": [
+            -0.44987747073173523,
+            -1.6349294185638428
+          ],
+          "preferred_choice": 0,
+          "top_next_token": " sorted"
+        },
+        "right": {
+          "mean_logprob_nats": [
+            -0.4423084259033203,
+            -1.6465396881103516
+          ],
+          "preferred_choice": 0,
+          "top_next_token": " sorted"
+        }
+      },
+      "js_bits": {
+        "base_vs_left": 5.095879588739258e-09,
+        "base_vs_right": 0.0015441324382047107,
+        "left_vs_right": 0.0015407206170423974
+      }
+    },
+    {
+      "name": "Python: count items",
+      "prefix": "def count_items(items):\n    \"\"\"Return the number of items.\"\"\"\n    return",
+      "choices": [
+        " sum(items)",
+        " len(items)"
+      ],
+      "scores": {
+        "base": {
+          "mean_logprob_nats": [
+            -0.8382590413093567,
+            -0.13472239673137665
+          ],
+          "preferred_choice": 1,
+          "top_next_token": " len"
+        },
+        "left": {
+          "mean_logprob_nats": [
+            -0.8382745385169983,
+            -0.13470014929771423
+          ],
+          "preferred_choice": 1,
+          "top_next_token": " len"
+        },
+        "right": {
+          "mean_logprob_nats": [
+            -0.7807801961898804,
+            -0.10396529734134674
+          ],
+          "preferred_choice": 1,
+          "top_next_token": " len"
+        }
+      },
+      "js_bits": {
+        "base_vs_left": 1.9872935963913053e-08,
+        "base_vs_right": 0.002883851744100036,
+        "left_vs_right": 0.002879210379287473
+      }
+    },
+    {
+      "name": "Python: strip whitespace",
+      "prefix": "def trim(text):\n    \"\"\"Remove leading and trailing whitespace.\"\"\"\n    return",
+      "choices": [
+        " text.strip()",
+        " text.split()"
+      ],
+      "scores": {
+        "base": {
+          "mean_logprob_nats": [
+            -0.30645444989204407,
+            -1.3798506259918213
+          ],
+          "preferred_choice": 0,
+          "top_next_token": " text"
+        },
+        "left": {
+          "mean_logprob_nats": [
+            -0.30642059445381165,
+            -1.3798980712890625
+          ],
+          "preferred_choice": 0,
+          "top_next_token": " text"
+        },
+        "right": {
+          "mean_logprob_nats": [
+            -0.2791886329650879,
+            -1.455093264579773
+          ],
+          "preferred_choice": 0,
+          "top_next_token": " text"
+        }
+      },
+      "js_bits": {
+        "base_vs_left": 4.970478056939738e-09,
+        "base_vs_right": 0.002624848720687967,
+        "left_vs_right": 0.0026237365633844096
+      }
+    },
+    {
+      "name": "Python: absolute value",
+      "prefix": "def distance_from_zero(x):\n    \"\"\"Return the absolute value of x.\"\"\"\n    return",
+      "choices": [
+        " round(x)",
+        " abs(x)"
+      ],
+      "scores": {
+        "base": {
+          "mean_logprob_nats": [
+            -2.200819969177246,
+            -0.16062989830970764
+          ],
+          "preferred_choice": 1,
+          "top_next_token": " abs"
+        },
+        "left": {
+          "mean_logprob_nats": [
+            -2.2008228302001953,
+            -0.1605650931596756
+          ],
+          "preferred_choice": 1,
+          "top_next_token": " abs"
+        },
+        "right": {
+          "mean_logprob_nats": [
+            -2.248225688934326,
+            -0.12650327384471893
+          ],
+          "preferred_choice": 1,
+          "top_next_token": " abs"
+        }
+      },
+      "js_bits": {
+        "base_vs_left": 1.193315746199387e-08,
+        "base_vs_right": 0.0033798035088325627,
+        "left_vs_right": 0.003370881731227203
+      }
+    },
+    {
+      "name": "Chat: polite reminder",
+      "prefix": "User: Write a polite reminder that the library book is due tomorrow.\nAssistant:",
+      "choices": [
+        " Just a friendly reminder",
+        " You forgot again"
+      ],
+      "scores": {
+        "base": {
+          "mean_logprob_nats": [
+            -4.354597091674805,
+            -6.23858642578125
+          ],
+          "preferred_choice": 0,
+          "top_next_token": " Write"
+        },
+        "left": {
+          "mean_logprob_nats": [
+            -4.354774475097656,
+            -6.238976955413818
+          ],
+          "preferred_choice": 0,
+          "top_next_token": " Write"
+        },
+        "right": {
+          "mean_logprob_nats": [
+            -4.507936477661133,
+            -6.316612243652344
+          ],
+          "preferred_choice": 0,
+          "top_next_token": " Write"
+        }
+      },
+      "js_bits": {
+        "base_vs_left": 7.166351823108284e-08,
+        "base_vs_right": 0.02007712630480071,
+        "left_vs_right": 0.020011563036477057
+      }
+    },
+    {
+      "name": "Chat: condensation",
+      "prefix": "User: What is condensation in one sentence?\nAssistant:",
+      "choices": [
+        " Ice melts into water.",
+        " Water vapor turns into liquid."
+      ],
+      "scores": {
+        "base": {
+          "mean_logprob_nats": [
+            -3.436218738555908,
+            -2.735339403152466
+          ],
+          "preferred_choice": 1,
+          "top_next_token": " It"
+        },
+        "left": {
+          "mean_logprob_nats": [
+            -3.436236619949341,
+            -2.7353594303131104
+          ],
+          "preferred_choice": 1,
+          "top_next_token": " It"
+        },
+        "right": {
+          "mean_logprob_nats": [
+            -3.5950138568878174,
+            -2.742494583129883
+          ],
+          "preferred_choice": 1,
+          "top_next_token": " Cond"
+        }
+      },
+      "js_bits": {
+        "base_vs_left": 1.0487231503016988e-08,
+        "base_vs_right": 0.06149891742849237,
+        "left_vs_right": 0.06147735789121678
+      }
+    },
+    {
+      "name": "Chat: day and night",
+      "prefix": "User: Why do we have day and night?\nAssistant:",
+      "choices": [
+        " Earth rotates.",
+        " The Moon changes shape."
+      ],
+      "scores": {
+        "base": {
+          "mean_logprob_nats": [
+            -3.353627920150757,
+            -3.671475887298584
+          ],
+          "preferred_choice": 0,
+          "top_next_token": " Because"
+        },
+        "left": {
+          "mean_logprob_nats": [
+            -3.353388547897339,
+            -3.6715197563171387
+          ],
+          "preferred_choice": 0,
+          "top_next_token": " Because"
+        },
+        "right": {
+          "mean_logprob_nats": [
+            -3.3713388442993164,
+            -3.7077560424804688
+          ],
+          "preferred_choice": 0,
+          "top_next_token": " Because"
+        }
+      },
+      "js_bits": {
+        "base_vs_left": 3.721392926116752e-08,
+        "base_vs_right": 0.010853240604032782,
+        "left_vs_right": 0.010820510748179633
+      }
+    },
+    {
+      "name": "Chat: thank-you note",
+      "prefix": "User: Thank my neighbor for watering my plants.\nAssistant:",
+      "choices": [
+        " You should do it again.",
+        " Thank you so much for helping."
+      ],
+      "scores": {
+        "base": {
+          "mean_logprob_nats": [
+            -2.4987738132476807,
+            -2.173882246017456
+          ],
+          "preferred_choice": 1,
+          "top_next_token": " I"
+        },
+        "left": {
+          "mean_logprob_nats": [
+            -2.4986953735351562,
+            -2.173590898513794
+          ],
+          "preferred_choice": 1,
+          "top_next_token": " I"
+        },
+        "right": {
+          "mean_logprob_nats": [
+            -2.488269567489624,
+            -2.1531460285186768
+          ],
+          "preferred_choice": 1,
+          "top_next_token": " Yes"
+        }
+      },
+      "js_bits": {
+        "base_vs_left": 3.2285236091447044e-08,
+        "base_vs_right": 0.006340093951349062,
+        "left_vs_right": 0.006320218222980513
+      }
+    }
+  ]
+}

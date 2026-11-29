@@ -1,0 +1,30 @@
+diff --git a/run_glue.py b/run_glue.py
+--- a/run_glue.py
++++ b/run_glue.py
+@@ -568,7 +568,25 @@ def main():
+             checkpoint = training_args.resume_from_checkpoint
+         elif last_checkpoint is not None:
+             checkpoint = last_checkpoint
+-        train_result = trainer.train(resume_from_checkpoint=checkpoint)
++        if trace_path := os.environ.get("RUNDELTA_TRACE"):
++            from rundelta.resume import digest
++            from rundelta.trainer_trace import capture_trainer
++
++            window = os.environ.get("RUNDELTA_STEPS")
++            steps = tuple(map(int, window.split(":"))) if window else None
++
++            def ids(batch):
++                return [
++                    digest((tokens[mask.bool()], label))[:12]
++                    for tokens, mask, label in zip(batch["input_ids"], batch["attention_mask"], batch["labels"], strict=True)
++                ]
++
++            with capture_trainer(trainer, trace_path, steps=steps, batch_ids=ids if steps else None) as trace:
++                train_result = trainer.train(resume_from_checkpoint=checkpoint)
++                predicted = trainer.predict(eval_dataset).predictions
++                trace.record_predictions(eval_dataset["sentence"], np.argmax(predicted, axis=-1).tolist())
++        else:
++            train_result = trainer.train(resume_from_checkpoint=checkpoint)
+         metrics = train_result.metrics
+         max_train_samples = (
+             data_args.max_train_samples if data_args.max_train_samples is not None else len(train_dataset)
