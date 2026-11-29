@@ -68,10 +68,30 @@ Pass `steps=(13, 20)` to both captures to record optimizer steps 13 through 20, 
 
 ## Scope
 
-- Trainer capture supports one process, dense PyTorch state, and named logits. It preserves native BF16 tensor bytes. It does not support mixed-precision training, DeepSpeed, or FSDP.
+- Trainer capture expects dense PyTorch state and named logits. It preserves native BF16 tensor bytes; that is separate from BF16 mixed-precision training.
 - The first mismatch names the first recorded stage. It may not identify the exact operation or cause. An exact repair can pass even when the cause stays `unknown`.
 - Fingerprints describe state and preserve dtype. They are not checkpoints or anonymization. Keep sensitive traces and sample IDs private.
 - The lockfile pins software dependencies. It does not make CPUs, GPUs, or math libraries bitwise interchangeable.
+
+## Execution modes
+
+RunDelta reads the backend, precision, world size, and rank from the Trainer. Compare traces from the same configuration. Older traces without execution metadata are treated as single-process captures without mixed precision.
+
+- **CUDA FP16.** Use `TrainingArguments(fp16=True, optim="adamw_torch", ...)` on one GPU. Capture records the loss scaler at the run boundaries and after each update attempt. A skipped optimizer update is still a recorded Trainer step. Fused AdamW and other AMP optimizers are not supported by this capture path.
+- **CPU DDP.** Call `capture_trainer` on every rank with the same output path. It writes `run.rank0.json`, `run.rank1.json`, and so on. Compare each rank with the same rank in the other run. The recorded gradients are whatever Trainer exposes at the pre-optimizer hook, after DDP synchronization on an update step. Rank-local traces do not support whole-run repair verification or loss probes.
+- **Not yet supported.** BF16 autocast, GPU DDP, DDP with mixed precision, FSDP, and DeepSpeed. FSDP2 and DeepSpeed need support for comparing sharded model and optimizer state and testing exact replay across ranks.
+
+The [smoke script](../examples/trainer_modes_smoke.py) uses a tiny classifier and does not download model weights or data. Use a fresh output directory for each run:
+
+```sh
+uv run --locked --extra models python examples/trainer_modes_smoke.py ddp --out results/raw/trainer-ddp
+```
+
+From the [Windows CUDA environment](../results/cuda-trajectory.md#reproduce-on-windows), run:
+
+```powershell
+& ./.venv-cuda/Scripts/python.exe examples/trainer_modes_smoke.py fp16 --out results/raw/trainer-fp16
+```
 
 ## Reproduce the experiments
 

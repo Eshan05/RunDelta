@@ -191,6 +191,10 @@ def summarize(runs, steps, window, *, window_verified=False):
     if window_verified:
         lines.append("Every window recorded exactly the same step fingerprints as the corresponding full trace.")
     lines.extend([
+        "", "Capture fingerprints the whole model after each recorded update, including the frozen base weights. "
+        "The CUDA path copies tensors to host memory before hashing them. "
+        "This experiment measures the combined cost of capture, not how much of it comes from device transfers "
+        "versus hashing, or how the same run would behave on CPU.",
         "", "Lower time, memory and trace size mean less overhead. Each arm ran in a fresh process; arm order "
         "rotated across repeats. Step time is the median of per-run medians after the first four steps. "
         "A window's step median includes both recorded and unrecorded steps. Total time includes the capture context, "

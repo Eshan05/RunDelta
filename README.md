@@ -91,11 +91,60 @@ xychart-beta
     bar [16.71, 35.73, 72.01]
 ```
 
+Full tracing took **4.31x** the untraced elapsed time; the eight-step window took **2.14x**. The full-trace median optimizer step took **4.41x** as long.
+
+- **Why this run was expensive.** Full tracing hashes the entire 135M-parameter model after each captured update, even though LoRA trains only 230K parameters. On CUDA, those snapshots move to host memory before hashing. The benchmark does not isolate transfer time from hashing or show a general GPU slowdown.
+- **How to limit the cost.** [Trace only the suspect steps](docs/guide.md#trace-a-step-range). The small CPU benchmark below had a different model and workload; its RunDelta timing range overlapped the untraced range.
+
+## Compared with other debugging tools
+
+On a small [CPU benchmark](results/debugger-baselines.md), RunDelta and PyTorch DebugMode found the same three fault locations. DebugMode named the dispatched operations; RunDelta distinguished a changed batch, optimizer state, and a change after the final update. Forward and backward hooks, TorchLens, and checkpoint bisection found different parts of the same failures.
+
+### Exact fault locations
+
+Higher is better. This counts the correct step or training-end boundary, not a proven cause. Bisection narrowed the other two faults to checkpoint intervals.
+
+```mermaid
+xychart-beta horizontal
+    title "Faults localized to the right step or end boundary"
+    x-axis ["RunDelta (3)", "DebugMode (3)", "Hooks (1)", "Checkpoints (1)", "TorchLens (1)"]
+    y-axis "Exact locations out of 3" 0 --> 3
+    bar [3, 3, 1, 1, 1]
+```
+
+### Time and memory
+
+Lower is better. Each bar is the median of three clean CPU runs. Time includes training and writing artifacts, not how long a person takes to debug. Peak host memory includes process startup.
+
+```mermaid
+xychart-beta horizontal
+    title "Training and artifact writing time"
+    x-axis ["Off (244 ms)", "RunDelta (245 ms)", "DebugMode (538 ms)", "Hooks (272 ms)", "Checkpoints (288 ms)", "TorchLens (3585 ms)"]
+    y-axis "Median milliseconds, lower is better" 0 --> 4000
+    bar [244, 245, 538, 272, 288, 3585]
+```
+
+```mermaid
+xychart-beta horizontal
+    title "Peak host memory during clean runs"
+    x-axis ["Off (357.1)", "RunDelta (357.1)", "DebugMode (403.9)", "Hooks (357.8)", "Checkpoints (357.0)", "TorchLens (414.9)"]
+    y-axis "Median MiB, lower is better" 0 --> 450
+    bar [357.1, 357.1, 403.9, 357.8, 357.0, 414.9]
+```
+
 ## Outcome
 
 - **Exact replay needs more than matching predictions.** The training trace and final state caught differences that evaluation labels missed.
 - **Location is not cause.** The first differing stage narrows the search. Confirming a cause takes separate evidence, and verifying a fix takes a fresh replay.
 - **A short trace costs less when the suspect interval is known.** It cannot locate changes that happened before the window opened.
+
+## Trainer coverage
+
+- **Single process.** The main studies use ordinary PyTorch training. A separate CUDA FP16 smoke test verified checkpoint replay with unfused AdamW, detected a changed loss scaler, and recorded a skipped update after overflow.
+- **Multiprocess.** A two-rank CPU DDP smoke test detected a batch change on the rank where it was introduced. Comparison is rank-local; it does not verify a repair across the whole run.
+- **Not yet supported.** BF16 mixed precision, multi-GPU and distributed mixed precision, FSDP2, and DeepSpeed ZeRO. FSDP2 and DeepSpeed still need capture and replay tests for sharded training state.
+
+See [execution modes and smoke commands](docs/guide.md#execution-modes).
 
 ## Guides
 

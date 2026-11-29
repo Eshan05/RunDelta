@@ -21,6 +21,23 @@ UPDATE = ("gradients", "optimizer_state", "learning_rate", "update")
 TRAIN_RETURN = "train_return"
 NO_SCHEDULER = digest(None)
 SHA256 = re.compile(r"[0-9a-f]{64}")
+SINGLE = {"backend": "single", "precision": "no", "world_size": 1, "rank": 0}
+
+
+def _execution(trace):
+    mode = trace.get("execution", SINGLE)
+    if (
+        not isinstance(mode, Mapping) or mode.keys() != SINGLE.keys()
+        or type(mode["world_size"]) is not int or type(mode["rank"]) is not int
+    ):
+        raise ValueError("invalid execution metadata")
+    backend, precision, world, rank = (mode[key] for key in ("backend", "precision", "world_size", "rank"))
+    if not (
+        (backend == "single" and precision in ("no", "fp16") and world == 1 and rank == 0)
+        or (backend == "ddp" and precision == "no" and world > 1 and 0 <= rank < world)
+    ):
+        raise ValueError("unsupported trace execution mode")
+    return mode
 
 
 class TrainerTrace:
@@ -65,17 +82,40 @@ def capture_trainer(trainer, path, *, steps=None, batch_ids=None, diagnostics=Fa
     import transformers
     from transformers import TrainerCallback
 
-    args = trainer.args
-    if (
-        args.world_size != 1 or trainer.is_deepspeed_enabled or trainer.is_fsdp_enabled
-        or trainer.accelerator.mixed_precision != "no"
-    ):
-        raise ValueError("Trainer capture requires one process without mixed precision, DeepSpeed or FSDP")
+    args, accelerator = trainer.args, trainer.accelerator
+    world = args.world_size
+    if trainer.is_deepspeed_enabled or trainer.is_fsdp_enabled:
+        raise ValueError("Trainer capture does not support DeepSpeed or FSDP sharded state")
+    precision = accelerator.mixed_precision
+    mode = dict(SINGLE, precision=precision)
     path = Path(path)
+    scaler = None
+    if world != 1:
+        if (
+            precision != "no" or args.device.type != "cpu"
+            or accelerator.distributed_type.name != "MULTI_CPU" or not torch.distributed.is_initialized()
+            or torch.distributed.get_backend() != "gloo"
+        ):
+            raise ValueError("Multiprocess capture requires CPU DDP with Gloo and no mixed precision")
+        if loss_probe is not None:
+            raise ValueError("Loss probes are not supported for multiprocess capture")
+        rank = torch.distributed.get_rank()
+        if torch.distributed.get_world_size() != world:
+            raise ValueError("Trainer world size does not match the process group")
+        mode.update(backend="ddp", world_size=world, rank=rank)
+        path = path.with_name(f"{path.stem}.rank{rank}{path.suffix}")
+    elif precision != "no":
+        if (
+            precision != "fp16" or args.device.type != "cuda"
+            or accelerator.scaler is None or not accelerator.scaler.is_enabled()
+        ):
+            raise ValueError("Mixed precision capture requires single-process CUDA FP16 with GradScaler")
+        scaler = accelerator.scaler
     if path.exists():
         raise FileExistsError(f"trace already exists: {path}")
     trace = TrainerTrace()
     data = trace.data
+    data["execution"] = mode
     data["capture_window"] = list(steps) if steps else None
     data["environment"] = {
         "torch": str(torch.__version__), "transformers": transformers.__version__,
@@ -86,15 +126,20 @@ def capture_trainer(trainer, path, *, steps=None, batch_ids=None, diagnostics=Fa
     def capture_entry(model, optimizer):
         state = optimizer.state_dict()["state"]
         data["initial"] = {"model": digest(model.state_dict()), "optimizer": digest(state)}
+        if scaler is not None:
+            data["initial"]["scaler"] = digest(scaler.state_dict())
         if diagnostics:
             data["entry_evidence"] = {"optimizer_entries": len(state)}
 
     def final_state(model, optimizer, lr_scheduler):
-        return {
+        state = {
             "model": digest(model.state_dict()),
             "optimizer": digest(optimizer.state_dict()),
             "scheduler": digest(lr_scheduler.state_dict()) if lr_scheduler is not None else NO_SCHEDULER,
         }
+        if scaler is not None:
+            state["scaler"] = digest(scaler.state_dict())
+        return state
 
     class Observer(TrainerCallback):
         active = False
@@ -104,6 +149,13 @@ def capture_trainer(trainer, path, *, steps=None, batch_ids=None, diagnostics=Fa
         def on_train_begin(self, args, state, control, model, optimizer, **kwargs):
             if "first_step" in data:
                 raise ValueError("capture one training run per trace")
+            if scaler is not None:
+                inner = getattr(optimizer, "optimizer", None)
+                if (
+                    type(inner) is not torch.optim.AdamW or getattr(optimizer, "scaler", None) is not scaler
+                    or any(group.get("fused") for group in inner.param_groups)
+                ):
+                    raise ValueError("CUDA FP16 tracing requires the unfused Trainer optimizer (optim='adamw_torch')")
             if steps and steps[0] <= state.global_step:
                 raise ValueError("capture window must begin after the checkpoint's completed steps")
             data["training_started_after_step"] = state.global_step
@@ -140,6 +192,9 @@ def capture_trainer(trainer, path, *, steps=None, batch_ids=None, diagnostics=Fa
         def on_optimizer_step(self, args, state, control, model, optimizer, **kwargs):
             if self.step is not None:
                 self.step["update"] = digest((model.state_dict(), optimizer.state_dict()))
+                if scaler is not None:
+                    self.step["optimizer_step_skipped"] = accelerator.optimizer_step_was_skipped
+                    self.step["scaler"] = digest(scaler.state_dict())
 
         def on_step_end(self, args, state, control, model, optimizer, lr_scheduler, **kwargs):
             if self.step is None:
@@ -256,8 +311,8 @@ def _check_hashes(record, keys, where, *, legacy_scheduler=False):
         _check_hash(value, f"{where}.{key}")
 
 
-def _compare_final(left, right):
-    matches = {key: left[key] == right[key] for key in FINAL}
+def _compare_final(left, right, keys):
+    matches = {key: left[key] == right[key] for key in keys}
     matches["scheduler"] = (left["scheduler"] or NO_SCHEDULER) == (right["scheduler"] or NO_SCHEDULER)
     return matches
 
@@ -271,10 +326,13 @@ def _check(trace):
     if window is not None and window != [trace["first_step"], trace["first_step"] + len(trace["steps"]) - 1]:
         raise ValueError("trace does not cover its declared window")
     legacy = trace.get("training_final_source") != TRAIN_RETURN
-    _check_hashes(trace.get("initial"), INITIAL, "initial")
-    _check_hashes(trace.get("final"), FINAL, "final", legacy_scheduler=legacy)
+    mode = _execution(trace)
+    fp16 = mode["precision"] == "fp16"
+    extra = ("scaler",) if fp16 else ()
+    _check_hashes(trace.get("initial"), INITIAL + extra, "initial")
+    _check_hashes(trace.get("final"), FINAL + extra, "final", legacy_scheduler=legacy)
     if "training_final" in trace:
-        _check_hashes(trace["training_final"], FINAL, "training_final", legacy_scheduler=legacy)
+        _check_hashes(trace["training_final"], FINAL + extra, "training_final", legacy_scheduler=legacy)
     predictions = trace.get("predictions")
     if predictions is not None:
         if not isinstance(predictions, Mapping) or not predictions:
@@ -286,6 +344,12 @@ def _check(trace):
         if type(step["step"]) is not int or step["step"] != index or not step["microbatches"]:
             raise ValueError("trace has missing or out-of-order steps")
         _check_hashes(step, UPDATE, f"step {index}")
+        if fp16:
+            _check_hash(step.get("scaler"), f"step {index}.scaler")
+            if type(step.get("optimizer_step_skipped")) is not bool:
+                raise ValueError(f"insufficient evidence: step {index}.optimizer_step_skipped must be boolean")
+        elif "scaler" in step or "optimizer_step_skipped" in step:
+            raise ValueError(f"inconsistent precision metadata at step {index}")
         if "evidence" in step:
             evidence = step["evidence"]
             if not isinstance(evidence, Mapping):
@@ -303,12 +367,17 @@ def _check(trace):
                 if not isinstance(fields, Mapping):
                     raise ValueError(f"insufficient evidence: {where}.input_fields is not a measurement object")
                 _check_hashes(fields, fields, f"{where}.input_fields")
+    return mode
 
 
 def compare(reference, candidate):
     """Compare the common chronological prefix and independently compare held-out results."""
-    for trace in (reference, candidate):
-        _check(trace)
+    mode, other_mode = (_check(trace) for trace in (reference, candidate))
+    if mode != other_mode:
+        raise ValueError("traces must use the same backend, precision, world size and rank")
+    fp16 = mode["precision"] == "fp16"
+    extra = ("scaler",) if fp16 else ()
+    update_keys = UPDATE[:-1] + ("optimizer_step_skipped", "update", "scaler") if fp16 else UPDATE
     window = reference.get("capture_window")
     if window != candidate.get("capture_window"):
         raise ValueError("traces must use the same capture window (or both capture the full run)")
@@ -318,7 +387,7 @@ def compare(reference, candidate):
     left, right = reference["steps"], candidate["steps"]
     checked = 0
     matched = []
-    initial_matches = {key: reference["initial"][key] == candidate["initial"][key] for key in INITIAL}
+    initial_matches = {key: reference["initial"][key] == candidate["initial"][key] for key in INITIAL + extra}
     first = next((
         {"step": start - 1, "stage": f"initial_{key}"}
         for key, match in initial_matches.items() if not match
@@ -339,7 +408,7 @@ def compare(reference, candidate):
                 first = step | {"stage": "microbatch_count"}
             if first:
                 break
-            for stage in UPDATE:
+            for stage in update_keys:
                 if a[stage] != b[stage]:
                     first = step | {"stage": stage}
                     break
@@ -351,7 +420,8 @@ def compare(reference, candidate):
             matched = []
             if len(left) != len(right):
                 first = {"step": start + checked, "stage": "trace_length"}
-    final_matches = _compare_final(reference["final"], candidate["final"])
+    final_keys = FINAL + extra
+    final_matches = _compare_final(reference["final"], candidate["final"], final_keys)
     if first is None:
         first = next((
             {"step": start + checked - 1, "stage": f"final_{key}"}
@@ -372,16 +442,23 @@ def compare(reference, candidate):
     end = reference.get("training_end_step")
     if type(end) is int and end == candidate.get("training_end_step") == left[-1]["step"] == right[-1]["step"]:
         a, b = (trace.get("training_final", {}) for trace in (reference, candidate))
-        if set(a) == set(b) == set(FINAL):
-            result["training_final_matches"] = _compare_final(a, b)
+        if set(a) == set(b) == set(final_keys):
+            result["training_final_matches"] = _compare_final(a, b, final_keys)
             result["training_final_after_callbacks"] = all(
                 trace.get("training_final_source") == TRAIN_RETURN for trace in (reference, candidate)
             )
+    if "execution" in reference or "execution" in candidate:
+        result["execution"] = mode
     return result
 
 
 def describe(result):
     lines = []
+    mode = result.get("execution")
+    if mode:
+        precision = "no mixed precision" if mode["precision"] == "no" else mode["precision"].upper()
+        backend = "Single process" if mode["backend"] == "single" else f"DDP rank {mode['rank']} of {mode['world_size']} ranks"
+        lines.append(f"Execution: {backend}, {precision}.")
     window = result["capture_window"]
     first = result["first"]
     if window:
@@ -425,6 +502,10 @@ def describe(result):
 
 def verify_fix(reference, changed, repaired, *, intervention=None):
     """Verify exact repair of observed training, final state and held-out predictions."""
+    mode = _execution(reference)
+    if mode["backend"] != "single":
+        raise ValueError("repair verification requires a single-process trace; DDP comparison is rank-local")
+    final_keys = set(FINAL + (("scaler",) if mode["precision"] == "fp16" else ()))
     before, after = (compare(reference, other) for other in (changed, repaired))
     start = reference["first_step"]
     for name, trace in (("reference", reference), ("changed", changed), ("repaired", repaired)):
@@ -439,9 +520,9 @@ def verify_fix(reference, changed, repaired, *, intervention=None):
             raise ValueError(f"{name} trace must cover every step from its training or resume boundary")
         if not trace.get("environment") or trace["environment"] != reference.get("environment"):
             raise ValueError("verification requires the same recorded model class, device and software versions")
-        if set(trace["final"]) != set(FINAL):
-            raise ValueError(f"{name} trace must contain model, optimizer and scheduler measurements")
-        if set(trace.get("training_final", {})) != set(FINAL):
+        if set(trace["final"]) != final_keys:
+            raise ValueError(f"{name} trace must contain the required final measurements")
+        if set(trace.get("training_final", {})) != final_keys:
             raise ValueError(f"{name} trace must include end-of-training state; capture fresh traces")
         if trace.get("training_final_source") != TRAIN_RETURN:
             raise ValueError(f"{name} trace has no post-callback final state; capture fresh traces")
@@ -451,7 +532,7 @@ def verify_fix(reference, changed, repaired, *, intervention=None):
             before["first"] is not None or not all(before["training_final_matches"].values())
         ),
         "Repaired captured training matches": after["first"] is None,
-        "Repaired end-of-training model, optimizer and scheduler match": all(after["training_final_matches"].values()),
+        "Repaired end-of-training state matches": all(after["training_final_matches"].values()),
         "Same held-out IDs across all three runs": all(
             result["predictions"]["status"] == "compared" and result["predictions"]["total"] > 0
             for result in (before, after)

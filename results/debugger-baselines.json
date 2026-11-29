@@ -1,0 +1,395 @@
+{
+  "platform": "Windows-10-10.0.19045-SP0",
+  "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+  "steps": 12,
+  "checkpoint_steps": [
+    4,
+    8,
+    12
+  ],
+  "incidents": {
+    "batch": 3,
+    "adam": 6,
+    "end": 13
+  },
+  "measurements": {
+    "off": [
+      {
+        "seconds": 0.3052262000001065,
+        "rss_bytes": 373710848,
+        "artifact_bytes": 0,
+        "final": "a4d945a1e8ff3c883318ae90466725442f448abc84f9703be49bac49eecc9c2b",
+        "versions": {
+          "torch": "2.15.0+cpu",
+          "transformers": "5.24.1"
+        },
+        "coverage": {
+          "clean": {
+            "found": null,
+            "comparison_seconds": 2.099999619531445e-06,
+            "final": "a4d945a1e8ff3c883318ae90466725442f448abc84f9703be49bac49eecc9c2b"
+          },
+          "batch": {
+            "found": null,
+            "comparison_seconds": 2.499999936844688e-06,
+            "final": "bd10c9f49e9257368a946932b7059a74c8436a33434f4af54d01d420dea98147"
+          },
+          "adam": {
+            "found": null,
+            "comparison_seconds": 2.499999936844688e-06,
+            "final": "cb90c498a6bd93efec3f247a1667e303f608ce14cd68cb21c763a43d6e515443"
+          },
+          "end": {
+            "found": null,
+            "comparison_seconds": 1.8000000636675395e-06,
+            "final": "9794617f32deeceaaf59d690bd6b5242e34d5a74f2f056f779aa057191b9e4c5"
+          }
+        }
+      },
+      {
+        "seconds": 0.24364659999992,
+        "rss_bytes": 374452224,
+        "artifact_bytes": 0,
+        "final": "a4d945a1e8ff3c883318ae90466725442f448abc84f9703be49bac49eecc9c2b",
+        "versions": {
+          "torch": "2.15.0+cpu",
+          "transformers": "5.24.1"
+        }
+      },
+      {
+        "seconds": 0.2302306999999928,
+        "rss_bytes": 375070720,
+        "artifact_bytes": 0,
+        "final": "a4d945a1e8ff3c883318ae90466725442f448abc84f9703be49bac49eecc9c2b",
+        "versions": {
+          "torch": "2.15.0+cpu",
+          "transformers": "5.24.1"
+        }
+      }
+    ],
+    "rundelta": [
+      {
+        "seconds": 0.25037560000055237,
+        "rss_bytes": 374497280,
+        "artifact_bytes": 9919,
+        "final": "a4d945a1e8ff3c883318ae90466725442f448abc84f9703be49bac49eecc9c2b",
+        "versions": {
+          "torch": "2.15.0+cpu",
+          "transformers": "5.24.1"
+        },
+        "coverage": {
+          "clean": {
+            "found": null,
+            "comparison_seconds": 0.00026699999943957664,
+            "final": "a4d945a1e8ff3c883318ae90466725442f448abc84f9703be49bac49eecc9c2b"
+          },
+          "batch": {
+            "found": {
+              "step": 3,
+              "detail": "batch_data"
+            },
+            "comparison_seconds": 0.0002783999998428044,
+            "final": "bd10c9f49e9257368a946932b7059a74c8436a33434f4af54d01d420dea98147"
+          },
+          "adam": {
+            "found": {
+              "step": 6,
+              "detail": "optimizer_state"
+            },
+            "comparison_seconds": 0.00024679999933141517,
+            "final": "cb90c498a6bd93efec3f247a1667e303f608ce14cd68cb21c763a43d6e515443"
+          },
+          "end": {
+            "found": {
+              "step": 13,
+              "detail": "final_model"
+            },
+            "comparison_seconds": 0.0008105999995677848,
+            "final": "9794617f32deeceaaf59d690bd6b5242e34d5a74f2f056f779aa057191b9e4c5"
+          }
+        }
+      },
+      {
+        "seconds": 0.24478910000016185,
+        "rss_bytes": 374349824,
+        "artifact_bytes": 9919,
+        "final": "a4d945a1e8ff3c883318ae90466725442f448abc84f9703be49bac49eecc9c2b",
+        "versions": {
+          "torch": "2.15.0+cpu",
+          "transformers": "5.24.1"
+        }
+      },
+      {
+        "seconds": 0.23251220000020112,
+        "rss_bytes": 374538240,
+        "artifact_bytes": 9919,
+        "final": "a4d945a1e8ff3c883318ae90466725442f448abc84f9703be49bac49eecc9c2b",
+        "versions": {
+          "torch": "2.15.0+cpu",
+          "transformers": "5.24.1"
+        }
+      }
+    ],
+    "debugmode": [
+      {
+        "seconds": 0.610640400000193,
+        "rss_bytes": 437202944,
+        "artifact_bytes": 543525,
+        "final": "a4d945a1e8ff3c883318ae90466725442f448abc84f9703be49bac49eecc9c2b",
+        "versions": {
+          "torch": "2.15.0+cpu",
+          "transformers": "5.24.1"
+        },
+        "coverage": {
+          "clean": {
+            "found": null,
+            "comparison_seconds": 0.08360760000050504,
+            "final": "a4d945a1e8ff3c883318ae90466725442f448abc84f9703be49bac49eecc9c2b"
+          },
+          "batch": {
+            "found": {
+              "step": 3,
+              "detail": "aten::remainder.Scalar",
+              "kind": "hash"
+            },
+            "comparison_seconds": 0.02613610000025801,
+            "final": "bd10c9f49e9257368a946932b7059a74c8436a33434f4af54d01d420dea98147"
+          },
+          "adam": {
+            "found": {
+              "step": 6,
+              "detail": "aten::add_.Tensor",
+              "kind": "hash"
+            },
+            "comparison_seconds": 0.026781800000208023,
+            "final": "cb90c498a6bd93efec3f247a1667e303f608ce14cd68cb21c763a43d6e515443"
+          },
+          "end": {
+            "found": {
+              "step": 13,
+              "detail": "aten::add_.Tensor",
+              "kind": "hash"
+            },
+            "comparison_seconds": 0.058170399999653455,
+            "final": "9794617f32deeceaaf59d690bd6b5242e34d5a74f2f056f779aa057191b9e4c5"
+          }
+        }
+      },
+      {
+        "seconds": 0.5380510000004506,
+        "rss_bytes": 423510016,
+        "artifact_bytes": 543525,
+        "final": "a4d945a1e8ff3c883318ae90466725442f448abc84f9703be49bac49eecc9c2b",
+        "versions": {
+          "torch": "2.15.0+cpu",
+          "transformers": "5.24.1"
+        }
+      },
+      {
+        "seconds": 0.505959599999187,
+        "rss_bytes": 422854656,
+        "artifact_bytes": 543525,
+        "final": "a4d945a1e8ff3c883318ae90466725442f448abc84f9703be49bac49eecc9c2b",
+        "versions": {
+          "torch": "2.15.0+cpu",
+          "transformers": "5.24.1"
+        }
+      }
+    ],
+    "hooks": [
+      {
+        "seconds": 0.27199800000016694,
+        "rss_bytes": 374706176,
+        "artifact_bytes": 6353,
+        "final": "a4d945a1e8ff3c883318ae90466725442f448abc84f9703be49bac49eecc9c2b",
+        "versions": {
+          "torch": "2.15.0+cpu",
+          "transformers": "5.24.1"
+        },
+        "coverage": {
+          "clean": {
+            "found": null,
+            "comparison_seconds": 1.6900000446185004e-05,
+            "final": "a4d945a1e8ff3c883318ae90466725442f448abc84f9703be49bac49eecc9c2b"
+          },
+          "batch": {
+            "found": {
+              "step": 3,
+              "detail": "2 backward"
+            },
+            "comparison_seconds": 1.5700000403739978e-05,
+            "final": "bd10c9f49e9257368a946932b7059a74c8436a33434f4af54d01d420dea98147"
+          },
+          "adam": {
+            "found": {
+              "step": 7,
+              "detail": "0 forward"
+            },
+            "comparison_seconds": 4.6999999540275894e-05,
+            "final": "cb90c498a6bd93efec3f247a1667e303f608ce14cd68cb21c763a43d6e515443"
+          },
+          "end": {
+            "found": null,
+            "comparison_seconds": 3.2300000384566374e-05,
+            "final": "9794617f32deeceaaf59d690bd6b5242e34d5a74f2f056f779aa057191b9e4c5"
+          }
+        }
+      },
+      {
+        "seconds": 0.3154240000003483,
+        "rss_bytes": 375128064,
+        "artifact_bytes": 6353,
+        "final": "a4d945a1e8ff3c883318ae90466725442f448abc84f9703be49bac49eecc9c2b",
+        "versions": {
+          "torch": "2.15.0+cpu",
+          "transformers": "5.24.1"
+        }
+      },
+      {
+        "seconds": 0.2505107999995744,
+        "rss_bytes": 375545856,
+        "artifact_bytes": 6353,
+        "final": "a4d945a1e8ff3c883318ae90466725442f448abc84f9703be49bac49eecc9c2b",
+        "versions": {
+          "torch": "2.15.0+cpu",
+          "transformers": "5.24.1"
+        }
+      }
+    ],
+    "checkpoints": [
+      {
+        "seconds": 0.4188170999996146,
+        "rss_bytes": 374022144,
+        "artifact_bytes": 164040,
+        "final": "a4d945a1e8ff3c883318ae90466725442f448abc84f9703be49bac49eecc9c2b",
+        "versions": {
+          "torch": "2.15.0+cpu",
+          "transformers": "5.24.1"
+        },
+        "coverage": {
+          "clean": {
+            "found": null,
+            "comparison_seconds": 1.5800000255694613e-05,
+            "final": "a4d945a1e8ff3c883318ae90466725442f448abc84f9703be49bac49eecc9c2b"
+          },
+          "batch": {
+            "found": {
+              "interval": [
+                0,
+                4
+              ],
+              "detail": "checkpoint state",
+              "probes": 2
+            },
+            "comparison_seconds": 0.11485059999995428,
+            "final": "bd10c9f49e9257368a946932b7059a74c8436a33434f4af54d01d420dea98147"
+          },
+          "adam": {
+            "found": {
+              "interval": [
+                4,
+                8
+              ],
+              "detail": "checkpoint state",
+              "probes": 2
+            },
+            "comparison_seconds": 0.10329009999986738,
+            "final": "cb90c498a6bd93efec3f247a1667e303f608ce14cd68cb21c763a43d6e515443"
+          },
+          "end": {
+            "found": {
+              "step": 13,
+              "detail": "after the final checkpoint",
+              "probes": 2
+            },
+            "comparison_seconds": 0.08574859999953333,
+            "final": "9794617f32deeceaaf59d690bd6b5242e34d5a74f2f056f779aa057191b9e4c5"
+          }
+        }
+      },
+      {
+        "seconds": 0.26153989999966143,
+        "rss_bytes": 374329344,
+        "artifact_bytes": 164040,
+        "final": "a4d945a1e8ff3c883318ae90466725442f448abc84f9703be49bac49eecc9c2b",
+        "versions": {
+          "torch": "2.15.0+cpu",
+          "transformers": "5.24.1"
+        }
+      },
+      {
+        "seconds": 0.28780949999963923,
+        "rss_bytes": 374759424,
+        "artifact_bytes": 164040,
+        "final": "a4d945a1e8ff3c883318ae90466725442f448abc84f9703be49bac49eecc9c2b",
+        "versions": {
+          "torch": "2.15.0+cpu",
+          "transformers": "5.24.1"
+        }
+      }
+    ],
+    "torchlens": [
+      {
+        "seconds": 3.7872354999999516,
+        "rss_bytes": 435048448,
+        "artifact_bytes": 10481,
+        "final": "a4d945a1e8ff3c883318ae90466725442f448abc84f9703be49bac49eecc9c2b",
+        "versions": {
+          "torch": "2.15.0+cpu",
+          "transformers": "5.24.1",
+          "torchlens": "3.0.3"
+        },
+        "coverage": {
+          "clean": {
+            "found": null,
+            "comparison_seconds": 0.00012580000020534499,
+            "final": "a4d945a1e8ff3c883318ae90466725442f448abc84f9703be49bac49eecc9c2b"
+          },
+          "batch": {
+            "found": {
+              "step": 3,
+              "detail": "linear_1_1 gradient"
+            },
+            "comparison_seconds": 2.9100000574544538e-05,
+            "final": "bd10c9f49e9257368a946932b7059a74c8436a33434f4af54d01d420dea98147"
+          },
+          "adam": {
+            "found": {
+              "step": 7,
+              "detail": "linear_1_1 activation"
+            },
+            "comparison_seconds": 6.930000017746352e-05,
+            "final": "cb90c498a6bd93efec3f247a1667e303f608ce14cd68cb21c763a43d6e515443"
+          },
+          "end": {
+            "found": null,
+            "comparison_seconds": 6.209999992279336e-05,
+            "final": "9794617f32deeceaaf59d690bd6b5242e34d5a74f2f056f779aa057191b9e4c5"
+          }
+        }
+      },
+      {
+        "seconds": 3.5846163000005618,
+        "rss_bytes": 435478528,
+        "artifact_bytes": 10481,
+        "final": "a4d945a1e8ff3c883318ae90466725442f448abc84f9703be49bac49eecc9c2b",
+        "versions": {
+          "torch": "2.15.0+cpu",
+          "transformers": "5.24.1",
+          "torchlens": "3.0.3"
+        }
+      },
+      {
+        "seconds": 2.865139399999862,
+        "rss_bytes": 435044352,
+        "artifact_bytes": 10481,
+        "final": "a4d945a1e8ff3c883318ae90466725442f448abc84f9703be49bac49eecc9c2b",
+        "versions": {
+          "torch": "2.15.0+cpu",
+          "transformers": "5.24.1",
+          "torchlens": "3.0.3"
+        }
+      }
+    ]
+  }
+}

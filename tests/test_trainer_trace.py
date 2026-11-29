@@ -63,6 +63,37 @@ def test_missing_measurement_is_not_counted_as_a_match(trace):
         compare(trace, other)
 
 
+def test_fp16_compares_scaler_and_skipped_updates(trace):
+    trace["execution"] = {"backend": "single", "precision": "fp16", "world_size": 1, "rank": 0}
+    trace["initial"]["scaler"] = trace["final"]["scaler"] = SAME
+    for step in trace["steps"]:
+        step.update(scaler=SAME, optimizer_step_skipped=False)
+    candidate = deepcopy(trace)
+    candidate["initial"]["scaler"] = DIFFERENT
+    assert compare(trace, candidate)["first"] == {"step": 0, "stage": "initial_scaler"}
+    candidate["initial"]["scaler"] = SAME
+    candidate["steps"][0]["optimizer_step_skipped"] = True
+    assert compare(trace, candidate)["first"] == {"step": 1, "stage": "optimizer_step_skipped"}
+    candidate["steps"][0]["scaler"] = None
+    with pytest.raises(ValueError, match=r"step 1\.scaler"):
+        compare(candidate, candidate)
+    candidate["steps"][0]["scaler"] = SAME
+    del candidate["execution"]
+    with pytest.raises(ValueError, match="inconsistent precision metadata"):
+        compare(candidate, candidate)
+
+
+def test_ddp_requires_the_same_rank_and_disallows_rank_local_repair(trace):
+    trace["execution"] = {"backend": "ddp", "precision": "no", "world_size": 2, "rank": 1}
+    assert compare(trace, trace)["first"] is None
+    candidate = deepcopy(trace)
+    candidate["execution"]["rank"] = 0
+    with pytest.raises(ValueError, match="same backend, precision, world size and rank"):
+        compare(trace, candidate)
+    with pytest.raises(ValueError, match="DDP comparison is rank-local"):
+        verify_fix(trace, trace, trace)
+
+
 @pytest.mark.parametrize("predictions,message", [
     (None, "not recorded in both runs"), ({ROW_B: SAME, ROW_C: DIFFERENT}, "different held-out IDs"),
 ])
