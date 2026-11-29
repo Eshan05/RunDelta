@@ -138,6 +138,8 @@ xychart-beta horizontal
 - **Location is not cause.** The first differing stage narrows the search. Confirming a cause takes separate evidence, and verifying a fix takes a fresh replay.
 - **A short trace costs less when the suspect interval is known.** It cannot locate changes that happened before the window opened.
 
+Do note that other tools (In benchmarks) have finer, richer information as well
+
 ## Trainer coverage
 
 - **Single process.** The main studies use ordinary PyTorch training. A separate CUDA FP16 smoke test verified checkpoint replay with unfused AdamW, detected a changed loss scaler, and recorded a skipped update after overflow.
